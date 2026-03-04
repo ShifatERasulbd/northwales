@@ -1,4 +1,197 @@
 /* =========================
+   GLOBAL OFFICES SECTION (Contact Page)
+========================= */
+.global-offices-section {
+  background: #fff;
+  padding: 56px 0 0 0;
+}
+.global-offices-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #2a2e35;
+  margin-bottom: 38px;
+  padding-left: 6vw;
+}
+.global-offices-list {
+  display: flex;
+  gap: 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-left: 6vw;
+}
+.global-office {
+  flex: 1 1 340px;
+  min-width: 320px;
+  max-width: 400px;
+  margin-bottom: 32px;
+}
+.global-office-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #23272e;
+  margin-bottom: 18px;
+}
+.global-office-address {
+  font-size: 1.08rem;
+  color: #23272e;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.global-office-link {
+  font-size: 1.02rem;
+  color: #2051a6;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.18s;
+}
+.global-office-link span {
+  font-size: 1em;
+  margin-left: 4px;
+}
+.global-office-link:hover {
+  color: #0c4da2;
+  text-decoration: underline;
+}
+/* =========================
+   HEAD OFFICE SECTION (Contact Page)
+========================= */
+.contact-head-section {
+  background: #eceff3;
+  padding: 64px 0 0 0;
+}
+.contact-head-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  flex-wrap: wrap;
+}
+.contact-head-info {
+  flex: 1 1 420px;
+  max-width: 420px;
+  padding-left: 6vw;
+}
+.contact-head-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #2a2e35;
+  margin-bottom: 32px;
+}
+.contact-head-company {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #23272e;
+  margin-bottom: 18px;
+}
+.contact-head-address {
+  font-size: 1.08rem;
+  color: #23272e;
+  line-height: 1.7;
+}
+.contact-head-img-wrap {
+  flex: 2 1 700px;
+  min-width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-head-img {
+  width: 700px;
+  max-width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  background: #f3f5f8;
+}
+/* =========================
+   PRESS RELEASES SECTION (Media Page)
+========================= */
+.press-section {
+  background: #fff;
+  padding: 64px 0 0 0;
+  min-height: 480px;
+}
+.press-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 32px auto;
+  padding: 0 24px;
+}
+.press-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #2a2e35;
+}
+.press-year-select {
+  min-width: 90px;
+}
+.press-year-btn {
+  background: #f3f5f8;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #2a2e35;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.press-year-btn:hover {
+  background: #e0e4ea;
+}
+.press-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 48px 24px;
+}
+.press-item {
+  background: none;
+  border-radius: 6px;
+  padding: 0 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.press-date {
+  font-size: 0.98rem;
+  color: #8a8f97;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+.press-head {
+  font-size: 1.18rem;
+  color: #23272e;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.press-read-btn {
+  background: #eceff3;
+  color: #23272e;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 2px;
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.press-read-btn:hover {
+  background: #dde2e8;
+}
+/* =========================
    TIMELINE GALLERY SECTION (Timeline Page)
 ========================= */
 .timeline-gallery-section {
