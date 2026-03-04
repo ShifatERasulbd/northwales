@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shapoorji-style Home (Replica)</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="navWrap">
+    <div class="container navInner">
+      <a class="brand" href="#">
+        <!-- simple logo mark -->
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M14 34V18l18-8 18 8v16l-18 8-18-8Z" stroke="#0c4da2" stroke-width="4" />
+          <path d="M32 16v32" stroke="#0c4da2" stroke-width="4"/>
+        </svg>
+        <span>Shapoorji Pallonji</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">ABOUT</a>
+        <a href="#board">BOARD</a>
+        <a href="#businesses">BUSINESSES</a>
+        <a href="#companies">COMPANIES</a>
+        <a href="#timeline">TIMELINE</a>
+        <a href="#impact">IMPACT</a>
+        <a href="#media">MEDIA</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="navRight">
+        <button class="iconBtn" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero slider">
+    <div class="heroSlides" id="heroSlides">
+      <div class="heroSlide is-active" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2200&auto=format&fit=crop');"></div>
+      <div class="heroSlide" style="background-image:url('https://images.unsplash.com/photo-1449247709967-d4461a6a6103?q=80&w=2200&auto=format&fit=crop');"></div>
+      <div class="heroSlide" style="background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2200&auto=format&fit=crop');"></div>
+      <div class="heroSlide" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2200&auto=format&fit=crop');"></div>
+      <div class="heroSlide" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2200&auto=format&fit=crop');"></div>
+    </div>
+
+    <div class="heroContent">
+      <div class="heroInner">
+        <div>
+          <p class="heroKicker">Infrastructure</p>
+          <h1 class="heroTitle">150+ bridges, flyovers, and<br/>viaducts built across the world</h1>
+          <p class="heroSub">Chenab Railway Bridge, Jammu &amp; Kashmir, India</p>
+          <button class="heroBtn" type="button">Explore our work</button>
+        </div>
+
+        <div class="heroRight">
+          <div class="heroDotsRow">
+            <div class="heroDots" id="heroDots" aria-label="Slide dots"></div>
+            <div class="heroArrows">
+              <button class="heroArrow" id="heroPrev" type="button" aria-label="Previous slide">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M14.5 5 8 12l6.5 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="heroArrow" id="heroNext" type="button" aria-label="Next slide">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M9.5 5 16 12l-6.5 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="section what" id="businesses">
+    <div class="container">
+      <div class="sectionHead">
+        <h2 class="sectionTitle">What we do</h2>
+        <div class="miniArrows" aria-label="What we do controls">
+          <button class="miniBtn" id="whatPrev" type="button" aria-label="Previous">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5 8 12l6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="miniBtn" id="whatNext" type="button" aria-label="Next">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9.5 5 16 12l-6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cardsViewport" id="whatViewport">
+        <div class="cardsTrack" id="whatTrack">
+          <article class="wCard">
+            <div class="wMedia">
+              <img alt="Energy" src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1400&auto=format&fit=crop">
+            </div>
+            <div class="wBody">
+              <p class="wTag">Energy</p>
+              <p class="wText">Powering progress, energising India</p>
+              <button class="wMore" type="button">Read more</button>
+            </div>
+          </article>
+
+          <article class="wCard">
+            <div class="wMedia">
+              <img alt="Real Estate" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop">
+            </div>
+            <div class="wBody">
+              <p class="wTag">Real Estate</p>
+              <p class="wText">Homes that inspire, spaces that endure</p>
+              <button class="wMore" type="button">Read more</button>
+            </div>
+          </article>
+
+          <article class="wCard">
+            <div class="wMedia">
+              <img alt="Water" src="https://images.unsplash.com/photo-1581093458791-9a1f2a3c4b7b?q=80&w=1400&auto=format&fit=crop">
+            </div>
+            <div class="wBody">
+              <p class="wTag">Water</p>
+              <p class="wText">Sustaining life, one drop at a time</p>
+              <button class="wMore" type="button">Read more</button>
+            </div>
+          </article>
+
+          <!-- extra cards to make slider feel real -->
+          <article class="wCard">
+            <div class="wMedia">
+              <img alt="Infrastructure" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop">
+            </div>
+            <div class="wBody">
+              <p class="wTag">Infrastructure</p>
+              <p class="wText">Building resilient public assets</p>
+              <button class="wMore" type="button">Read more</button>
+            </div>
+          </article>
+
+          <article class="wCard">
+            <div class="wMedia">
+              <img alt="Financial Services" src="https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=1400&auto=format&fit=crop">
+            </div>
+            <div class="wBody">
+              <p class="wTag">Financial Services</p>
+              <p class="wText">Enabling growth and stability</p>
+              <button class="wMore" type="button">Read more</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story" id="about">
+    <div class="container storyGrid">
+      <div>
+        <p class="kicker">Our story</p>
+        <h2 class="bigTitle">Crafting legacy with a<br/>sustainable vision</h2>
+        <p class="p">
+          A global powerhouse with diversified businesses, delivering end-to-end solutions in engineering,
+          infrastructure, real estate, water, energy and more.
+        </p>
+        <button class="ghostBtn" type="button">Read more</button>
+      </div>
+
+      <div class="storyMedia" aria-label="Story image">
+        <img alt="Monument" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop">
+      </div>
+    </div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section class="milestones" id="timeline">
+    <div class="container mileGrid">
+      <div>
+        <p class="kicker">Our milestones</p>
+        <h2 class="bigTitle">A tradition of excellence, a<br/>century of leadership</h2>
+        <p class="p">Explore our landmark projects and impact since 1865 with our interactive timeline.</p>
+        <button class="ghostBtn" type="button">Explore the timeline</button>
+      </div>
+
+      <div class="mosaic" aria-label="Milestones collage">
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1496307653780-42ee777d4833?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile tTall"><img alt="" src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=900&auto=format&fit=crop"></div>
+
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1472220625704-91e1462799b2?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=900&auto=format&fit=crop"></div>
+
+        <div class="tile tWide"><img alt="" src="https://images.unsplash.com/photo-1529307474719-3d0b5e09d285?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile tBig"><img alt="" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1600&auto=format&fit=crop"></div>
+
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1529421306624-0b7a3a4f94a9?q=80&w=900&auto=format&fit=crop"></div>
+        <div class="tile"><img alt="" src="https://images.unsplash.com/photo-1520975958225-9c49f4f8071a?q=80&w=900&auto=format&fit=crop"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+      <div class="container footerGrid">
+
+        <div class="footerBrand">
+          <div class="fLogo">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M14 34V18l18-8 18 8v16l-18 8-18-8Z" stroke="#ffffff" stroke-width="4"/>
+              <path d="M32 16v32" stroke="#ffffff" stroke-width="4"/>
+            </svg>
+            <span>Shapoorji Pallonji</span>
+          </div>
+
+          <p class="footerText">
+            A global diversified organisation delivering engineering, construction,
+            infrastructure, real estate, water and energy solutions across the world.
+          </p>
+        </div>
+
+
+        <div class="footerCol">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Board</a>
+          <a href="#">Timeline</a>
+          <a href="#">Impact</a>
+        </div>
+
+        <div class="footerCol">
+          <h4>Businesses</h4>
+          <a href="#">Infrastructure</a>
+          <a href="#">Energy</a>
+          <a href="#">Water</a>
+          <a href="#">Real Estate</a>
+        </div>
+
+        <div class="footerCol">
+          <h4>Contact</h4>
+          <a href="#">Media</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+
+      </div>
+
+      <div class="footerBottom">
+        © 2026 Shapoorji Pallonji Group. All Rights Reserved.
+      </div>
+    </footer>
+  <script src="assets/main.js" ></script>
+</body>
+</html>
