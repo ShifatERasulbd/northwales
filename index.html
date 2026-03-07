@@ -5,9 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Shapoorji-style Home (Replica)</title>
   <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* Keep nav fixed throughout the full page on home. */
+    body.home-page {
+      padding-top: 74px;
+    }
+
+    body.home-page .navWrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+    }
+  </style>
 </head>
 
-<body>
+<body class="home-page">
 
   <!-- NAV -->
   <header class="navWrap">
