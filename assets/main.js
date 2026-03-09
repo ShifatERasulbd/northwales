@@ -146,13 +146,19 @@
   const menu = document.getElementById("mobileMenu");
   if (!burger || !menu) return;
 
+  function closeMenu() {
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", "Open menu");
+    menu.hidden = true;
+    document.body.style.overflow = "";
+  }
+
   burger.addEventListener("click", () => {
     const open = burger.getAttribute("aria-expanded") === "true";
     burger.setAttribute("aria-expanded", String(!open));
     burger.setAttribute("aria-label", open ? "Open menu" : "Close menu");
     if (open) {
-      menu.hidden = true;
-      document.body.style.overflow = "";
+      closeMenu();
     } else {
       menu.hidden = false;
       document.body.style.overflow = "hidden";
@@ -163,10 +169,18 @@
   menu.addEventListener("click", (e) => {
     const a = e.target.closest("a");
     if (!a) return;
-    burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-label", "Open menu");
-    menu.hidden = true;
-    document.body.style.overflow = "";
+    closeMenu();
+  });
+
+  // Close when tapping outside the drawer on mobile.
+  document.addEventListener("click", (e) => {
+    if (menu.hidden) return;
+    if (menu.contains(e.target) || burger.contains(e.target)) return;
+    closeMenu();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
   });
 })();
 

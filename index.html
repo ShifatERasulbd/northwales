@@ -4,19 +4,741 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Shapoorji-style Home (Replica)</title>
-  <link rel="stylesheet" href="assets/style.css" />
+
   <style>
+    :root{
+      --max: 1180px;
+      --bg:#ffffff;
+      --soft:#f5f7fb;
+      --ink:#0b1220;
+      --muted:rgba(11,18,32,.68);
+      --border:rgba(11,18,32,.10);
+      --brand:#0c4da2;
+      --shadow:0 18px 50px rgba(11,18,32,.08);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+    }
+
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin-inline:auto;
+    }
+
     /* Keep nav fixed throughout the full page on home. */
     body.home-page {
       padding-top: 74px;
     }
 
-    body.home-page .navWrap {
+    /* NAV */
+    .navWrap{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      width:100%;
+      z-index:120;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(11,18,32,.06);
+    }
+
+    .navInner{
+      min-height:74px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      color:var(--ink);
+      white-space:nowrap;
+    }
+
+    .brand svg{
+      width:34px;
+      height:34px;
+      flex:0 0 auto;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .nav a{
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:rgba(11,18,32,.80);
+      position:relative;
+    }
+
+    .nav a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0;
+      height:2px;
+      background:var(--brand);
+      transition:width .25s ease;
+    }
+
+    .nav a:hover::after{width:100%}
+
+    .navRight{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .iconBtn{
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:12px;
+      border:1px solid rgba(11,18,32,.1);
+      background:#fff;
+      cursor:pointer;
+    }
+
+    .iconBtn svg{
+      width:20px;
+      height:20px;
+      color:var(--ink);
+    }
+
+    .burger {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(11, 18, 32, 0.1);
+      background: #fff;
+      border-radius: 12px;
+      display: none;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .burger span {
+      display: block;
+      height: 2px;
+      margin: 5px 0;
+      border-radius: 2px;
+      background: rgba(11, 18, 32, 0.8);
+      transition:.25s ease;
+    }
+
+    .burger.is-open span:nth-child(1){
+      transform:translateY(7px) rotate(45deg);
+    }
+    .burger.is-open span:nth-child(2){
+      opacity:0;
+    }
+    .burger.is-open span:nth-child(3){
+      transform:translateY(-7px) rotate(-45deg);
+    }
+
+    .mobileMenu {
       position: fixed;
-      top: 0;
+      top: 74px;
       left: 0;
-      right: 0;
-      width: 100%;
+      bottom: 0;
+      width: min(84vw, 320px);
+      background: #fff;
+      border-right: 1px solid rgba(11, 18, 32, 0.08);
+      box-shadow: 0 18px 50px rgba(11, 18, 32, 0.16);
+      transform: translateX(-105%);
+      transition: transform 0.28s ease, visibility 0.28s ease;
+      visibility: hidden;
+      z-index: 110;
+    }
+
+    .mobileMenu[hidden] {
+      display: block;
+      transform: translateX(-105%);
+      visibility: hidden;
+    }
+
+    .mobileMenu:not([hidden]) {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .mobileMenuInner {
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mLink {
+      display: block;
+      padding: 14px 14px;
+      border: 1px solid rgba(11, 18, 32, 0.08);
+      border-radius: 12px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(11, 18, 32, 0.86);
+      background:#fff;
+    }
+
+    .mLink:hover{
+      border-color:rgba(12,77,162,.22);
+      color:var(--brand);
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height:calc(100vh - 74px);
+      overflow:hidden;
+      background:#0b1220;
+    }
+
+    .heroSlides{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+    }
+
+    .heroSlide{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      opacity:0;
+      transform:scale(1);
+      transition:opacity .9s ease;
+      will-change:transform, opacity;
+    }
+
+    .heroSlide::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg, rgba(6,10,18,.72) 0%, rgba(6,10,18,.44) 38%, rgba(6,10,18,.25) 58%, rgba(6,10,18,.28) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,.30) 100%);
+    }
+
+    .heroSlide.is-active{
+      opacity:1;
+      animation:heroZoom 7s ease forwards;
+    }
+
+    @keyframes heroZoom{
+      0%{transform:scale(1)}
+      100%{transform:scale(1.14)}
+    }
+
+    .heroContent{
+      position:relative;
+      z-index:2;
+      min-height:calc(100vh - 74px);
+      display:flex;
+      align-items:flex-end;
+    }
+
+    .heroInner{
+      width:min(var(--max), calc(100% - 32px));
+      margin-inline:auto;
+      padding:90px 0 54px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:30px;
+    }
+
+    .heroKicker{
+      margin:0 0 16px;
+      color:#c2d7ff;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .heroTitle{
+      margin:0;
+      max-width:760px;
+      font-size:clamp(34px, 5vw, 72px);
+      line-height:1.02;
+      color:#fff;
+      font-weight:750;
+      letter-spacing:-.03em;
+    }
+
+    .heroSub{
+      margin:18px 0 0;
+      color:rgba(255,255,255,.82);
+      font-size:17px;
+    }
+
+    .heroBtn{
+      margin-top:28px;
+      padding:14px 22px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background:#fff;
+      color:var(--ink);
+      cursor:pointer;
+      font-weight:700;
+      box-shadow:0 10px 24px rgba(0,0,0,.14);
+    }
+
+    .heroRight{
+      min-width:240px;
+      align-self:flex-end;
+    }
+
+    .heroDotsRow{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:flex-end;
+    }
+
+    .heroDots{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .heroDot{
+      width:12px;
+      height:12px;
+      border-radius:999px;
+      border:none;
+      padding:0;
+      background:rgba(255,255,255,.35);
+      cursor:pointer;
+      transition:all .25s ease;
+    }
+
+    .heroDot.is-active{
+      width:30px;
+      background:#fff;
+    }
+
+    .heroArrows{
+      display:flex;
+      gap:10px;
+    }
+
+    .heroArrow{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.24);
+      background:rgba(255,255,255,.08);
+      backdrop-filter:blur(8px);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      color:#fff;
+    }
+
+    .heroArrow svg{
+      width:22px;
+      height:22px;
+      stroke:currentColor;
+    }
+
+    /* SECTIONS */
+    .section,
+    .story,
+    .milestones{
+      padding:84px 0;
+    }
+
+    .sectionHead{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:28px;
+    }
+
+    .sectionTitle,
+    .bigTitle{
+      margin:0;
+      color:var(--ink);
+      letter-spacing:-.03em;
+    }
+
+    .sectionTitle{
+      font-size:clamp(28px,3.2vw,46px);
+    }
+
+    .bigTitle{
+      font-size:clamp(30px,3.6vw,54px);
+      line-height:1.08;
+      margin-bottom:18px;
+    }
+
+    .kicker{
+      margin:0 0 12px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-size:12px;
+      color:var(--brand);
+      font-weight:800;
+    }
+
+    .p{
+      margin:0;
+      color:var(--muted);
+      font-size:17px;
+      line-height:1.8;
+      max-width:650px;
+    }
+
+    .ghostBtn{
+      margin-top:26px;
+      padding:13px 22px;
+      border-radius:999px;
+      border:1px solid rgba(11,18,32,.12);
+      background:#fff;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow:var(--shadow);
+    }
+
+    /* WHAT WE DO */
+    .what{
+      background:#fff;
+    }
+
+    .miniArrows{
+      display:flex;
+      gap:10px;
+    }
+
+    .miniBtn{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      border:1px solid rgba(11,18,32,.1);
+      background:#fff;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+    }
+
+    .miniBtn svg{
+      width:18px;
+      height:18px;
+    }
+
+    .cardsViewport{
+      overflow:hidden;
+    }
+
+    .cardsTrack{
+      display:flex;
+      gap:22px;
+      transition:transform .45s ease;
+      will-change:transform;
+    }
+
+    .wCard{
+      min-width:calc((100% - 44px) / 3);
+      background:#fff;
+      border:1px solid rgba(11,18,32,.08);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .wMedia{
+      height:270px;
+      overflow:hidden;
+      background:#e9eef7;
+    }
+
+    .wMedia img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .7s ease;
+    }
+
+    .wCard:hover .wMedia img{
+      transform:scale(1.08);
+    }
+
+    .wBody{
+      padding:22px;
+    }
+
+    .wTag{
+      margin:0 0 10px;
+      color:var(--brand);
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:.10em;
+      font-size:12px;
+    }
+
+    .wText{
+      margin:0 0 18px;
+      font-size:24px;
+      line-height:1.25;
+      letter-spacing:-.02em;
+      font-weight:700;
+    }
+
+    .wMore{
+      border:none;
+      background:none;
+      color:var(--ink);
+      font-weight:700;
+      padding:0;
+      cursor:pointer;
+    }
+
+    /* STORY */
+    .story{
+      background:var(--soft);
+    }
+
+    .storyGrid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .storyMedia{
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      min-height:560px;
+    }
+
+    .storyMedia img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* MILESTONES */
+    .mileGrid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:36px;
+      align-items:start;
+    }
+
+    .mosaic{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-auto-rows:120px;
+      gap:14px;
+    }
+
+    .tile{
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background:#e8edf6;
+    }
+
+    .tile img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .7s ease;
+    }
+
+    .tile:hover img{
+      transform:scale(1.08);
+    }
+
+    .tTall{grid-row:span 2}
+    .tWide{grid-column:span 2}
+    .tBig{grid-column:span 2; grid-row:span 2}
+
+    /* FOOTER */
+    .footer{
+      background:#071224;
+      color:#fff;
+      padding-top:70px;
+    }
+
+    .footerGrid{
+      display:grid;
+      grid-template-columns:1.2fr .7fr .7fr .7fr;
+      gap:28px;
+      padding-bottom:40px;
+    }
+
+    .fLogo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:22px;
+      font-weight:700;
+      margin-bottom:18px;
+    }
+
+    .fLogo svg{
+      width:36px;
+      height:36px;
+      flex:0 0 auto;
+    }
+
+    .footerText{
+      margin:0;
+      color:rgba(255,255,255,.72);
+      line-height:1.8;
+      max-width:470px;
+    }
+
+    .footerCol h4{
+      margin:0 0 16px;
+      font-size:16px;
+    }
+
+    .footerCol a{
+      display:block;
+      color:rgba(255,255,255,.72);
+      margin:0 0 12px;
+    }
+
+    .footerBottom{
+      border-top:1px solid rgba(255,255,255,.08);
+      padding:18px 16px 28px;
+      text-align:center;
+      color:rgba(255,255,255,.62);
+      font-size:14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px){
+      .wCard{
+        min-width:calc((100% - 22px) / 2);
+      }
+
+      .heroInner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .heroRight{
+        min-width:unset;
+        width:100%;
+      }
+
+      .heroDotsRow{
+        width:100%;
+        flex-direction:row;
+        justify-content:space-between;
+        align-items:center;
+      }
+
+      .storyGrid,
+      .mileGrid,
+      .footerGrid{
+        grid-template-columns:1fr;
+      }
+
+      .storyMedia{
+        min-height:420px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        display: none;
+      }
+
+      .burger {
+        display: inline-block;
+      }
+    }
+
+    @media (min-width: 981px) {
+      .mobileMenu {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 760px){
+      body.home-page{
+        padding-top:70px;
+      }
+
+      .navInner{
+        min-height:70px;
+      }
+
+      .mobileMenu{
+        top:70px;
+      }
+
+      .heroContent,
+      .hero{
+        min-height:calc(100vh - 70px);
+      }
+
+      .heroInner{
+        padding:70px 0 34px;
+      }
+
+      .heroSub{
+        font-size:15px;
+      }
+
+      .heroDotsRow{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:14px;
+      }
+
+      .wCard{
+        min-width:100%;
+      }
+
+      .wMedia{
+        height:220px;
+      }
+
+      .storyMedia{
+        min-height:320px;
+      }
+
+      .mosaic{
+        grid-template-columns:repeat(2,1fr);
+        grid-auto-rows:110px;
+      }
+
+      .tBig,
+      .tWide{
+        grid-column:span 2;
+      }
     }
   </style>
 </head>
@@ -27,7 +749,6 @@
   <header class="navWrap">
     <div class="container navInner">
       <a class="brand" href="#">
-        <!-- simple logo mark -->
         <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <path d="M14 34V18l18-8 18 8v16l-18 8-18-8Z" stroke="#0c4da2" stroke-width="4" />
           <path d="M32 16v32" stroke="#0c4da2" stroke-width="4"/>
@@ -53,9 +774,28 @@
             <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </button>
+
+        <button class="burger" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
+
+  <nav class="mobileMenu" id="mobileMenu" aria-label="Mobile Menu" hidden>
+    <div class="mobileMenuInner">
+      <a class="mLink" href="#about">About</a>
+      <a class="mLink" href="#board">Board</a>
+      <a class="mLink" href="#businesses">Businesses</a>
+      <a class="mLink" href="#companies">Companies</a>
+      <a class="mLink" href="#timeline">Timeline</a>
+      <a class="mLink" href="#impact">Impact</a>
+      <a class="mLink" href="#media">Media</a>
+      <a class="mLink" href="#contact">Contact</a>
+    </div>
+  </nav>
 
   <!-- HERO -->
   <section class="hero" aria-label="Hero slider">
@@ -70,9 +810,9 @@
     <div class="heroContent">
       <div class="heroInner">
         <div>
-          <p class="heroKicker">Infrastructure</p>
-          <h1 class="heroTitle">150+ bridges, flyovers, and<br/>viaducts built across the world</h1>
-          <p class="heroSub">Chenab Railway Bridge, Jammu &amp; Kashmir, India</p>
+          <p class="heroKicker" id="heroKicker">Infrastructure</p>
+          <h1 class="heroTitle" id="heroTitle">150+ bridges, flyovers, and<br>viaducts built across the world</h1>
+          <p class="heroSub" id="heroSub">Chenab Railway Bridge, Jammu &amp; Kashmir, India</p>
           <button class="heroBtn" type="button">Explore our work</button>
         </div>
 
@@ -93,7 +833,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -105,10 +844,14 @@
         <h2 class="sectionTitle">What we do</h2>
         <div class="miniArrows" aria-label="What we do controls">
           <button class="miniBtn" id="whatPrev" type="button" aria-label="Previous">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M14.5 5 8 12l6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M14.5 5 8 12l6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </button>
           <button class="miniBtn" id="whatNext" type="button" aria-label="Next">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M9.5 5 16 12l-6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M9.5 5 16 12l-6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </button>
         </div>
       </div>
@@ -148,7 +891,6 @@
             </div>
           </article>
 
-          <!-- extra cards to make slider feel real -->
           <article class="wCard">
             <div class="wMedia">
               <img alt="Infrastructure" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1400&auto=format&fit=crop">
@@ -180,7 +922,7 @@
     <div class="container storyGrid">
       <div>
         <p class="kicker">Our story</p>
-        <h2 class="bigTitle">Crafting legacy with a<br/>sustainable vision</h2>
+        <h2 class="bigTitle">Crafting legacy with a<br>sustainable vision</h2>
         <p class="p">
           A global powerhouse with diversified businesses, delivering end-to-end solutions in engineering,
           infrastructure, real estate, water, energy and more.
@@ -199,7 +941,7 @@
     <div class="container mileGrid">
       <div>
         <p class="kicker">Our milestones</p>
-        <h2 class="bigTitle">A tradition of excellence, a<br/>century of leadership</h2>
+        <h2 class="bigTitle">A tradition of excellence, a<br>century of leadership</h2>
         <p class="p">Explore our landmark projects and impact since 1865 with our interactive timeline.</p>
         <button class="ghostBtn" type="button">Explore the timeline</button>
       </div>
@@ -226,55 +968,261 @@
       </div>
     </div>
   </section>
-  <footer class="footer">
-      <div class="container footerGrid">
 
-        <div class="footerBrand">
-          <div class="fLogo">
-            <svg viewBox="0 0 64 64" fill="none">
-              <path d="M14 34V18l18-8 18 8v16l-18 8-18-8Z" stroke="#ffffff" stroke-width="4"/>
-              <path d="M32 16v32" stroke="#ffffff" stroke-width="4"/>
-            </svg>
-            <span>Shapoorji Pallonji</span>
-          </div>
-
-          <p class="footerText">
-            A global diversified organisation delivering engineering, construction,
-            infrastructure, real estate, water and energy solutions across the world.
-          </p>
+  <footer class="footer" id="contact">
+    <div class="container footerGrid">
+      <div class="footerBrand">
+        <div class="fLogo">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M14 34V18l18-8 18 8v16l-18 8-18-8Z" stroke="#ffffff" stroke-width="4"/>
+            <path d="M32 16v32" stroke="#ffffff" stroke-width="4"/>
+          </svg>
+          <span>Shapoorji Pallonji</span>
         </div>
 
-
-        <div class="footerCol">
-          <h4>Company</h4>
-          <a href="#">About</a>
-          <a href="#">Board</a>
-          <a href="#">Timeline</a>
-          <a href="#">Impact</a>
-        </div>
-
-        <div class="footerCol">
-          <h4>Businesses</h4>
-          <a href="#">Infrastructure</a>
-          <a href="#">Energy</a>
-          <a href="#">Water</a>
-          <a href="#">Real Estate</a>
-        </div>
-
-        <div class="footerCol">
-          <h4>Contact</h4>
-          <a href="#">Media</a>
-          <a href="#">Careers</a>
-          <a href="#">Contact Us</a>
-          <a href="#">Privacy Policy</a>
-        </div>
-
+        <p class="footerText">
+          A global diversified organisation delivering engineering, construction,
+          infrastructure, real estate, water and energy solutions across the world.
+        </p>
       </div>
 
-      <div class="footerBottom">
-        © 2026 Shapoorji Pallonji Group. All Rights Reserved.
+      <div class="footerCol">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Board</a>
+        <a href="#">Timeline</a>
+        <a href="#">Impact</a>
       </div>
-    </footer>
-  <script src="assets/main.js" ></script>
+
+      <div class="footerCol">
+        <h4>Businesses</h4>
+        <a href="#">Infrastructure</a>
+        <a href="#">Energy</a>
+        <a href="#">Water</a>
+        <a href="#">Real Estate</a>
+      </div>
+
+      <div class="footerCol">
+        <h4>Contact</h4>
+        <a href="#">Media</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="footerBottom">
+      © 2026 Shapoorji Pallonji Group. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    /* =========================
+       MOBILE MENU
+    ========================= */
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileLinks = document.querySelectorAll(".mLink");
+
+    function closeMenu() {
+      mobileMenu.setAttribute("hidden", "");
+      burgerBtn.setAttribute("aria-expanded", "false");
+      burgerBtn.classList.remove("is-open");
+    }
+
+    function openMenu() {
+      mobileMenu.removeAttribute("hidden");
+      burgerBtn.setAttribute("aria-expanded", "true");
+      burgerBtn.classList.add("is-open");
+    }
+
+    burgerBtn?.addEventListener("click", () => {
+      const isOpen = burgerBtn.getAttribute("aria-expanded") === "true";
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        !mobileMenu.hasAttribute("hidden") &&
+        !mobileMenu.contains(e.target) &&
+        !burgerBtn.contains(e.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 980) closeMenu();
+      updateWhatSlider();
+    });
+
+    /* =========================
+       HERO SLIDER
+    ========================= */
+    const slideData = [
+      {
+        kicker: "Infrastructure",
+        title: "150+ bridges, flyovers, and<br>viaducts built across the world",
+        sub: "Chenab Railway Bridge, Jammu & Kashmir, India"
+      },
+      {
+        kicker: "Engineering",
+        title: "Landmark engineering that<br>reshapes the modern skyline",
+        sub: "Urban high-rise development, Dubai"
+      },
+      {
+        kicker: "Construction",
+        title: "Delivering complex projects<br>with precision and speed",
+        sub: "Industrial mega-structure, India"
+      },
+      {
+        kicker: "Real Estate",
+        title: "Creating premium living and<br>commercial destinations",
+        sub: "Mixed-use development, Mumbai"
+      },
+      {
+        kicker: "Global Presence",
+        title: "A diversified group with<br>projects across continents",
+        sub: "International business hub"
+      }
+    ];
+
+    const heroSlides = document.querySelectorAll(".heroSlide");
+    const heroDotsWrap = document.getElementById("heroDots");
+    const heroPrev = document.getElementById("heroPrev");
+    const heroNext = document.getElementById("heroNext");
+    const heroKicker = document.getElementById("heroKicker");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroSub = document.getElementById("heroSub");
+
+    let heroIndex = 0;
+    let heroTimer = null;
+
+    function buildHeroDots() {
+      heroDotsWrap.innerHTML = "";
+      heroSlides.forEach((_, i) => {
+        const btn = document.createElement("button");
+        btn.className = "heroDot" + (i === 0 ? " is-active" : "");
+        btn.type = "button";
+        btn.setAttribute("aria-label", "Go to slide " + (i + 1));
+        btn.addEventListener("click", () => {
+          showHeroSlide(i);
+          restartHeroAutoplay();
+        });
+        heroDotsWrap.appendChild(btn);
+      });
+    }
+
+    function resetZoomAnimation(slide) {
+      slide.style.animation = "none";
+      slide.offsetHeight;
+      slide.style.animation = null;
+    }
+
+    function showHeroSlide(index) {
+      const dots = document.querySelectorAll(".heroDot");
+
+      heroSlides[heroIndex].classList.remove("is-active");
+      if (dots[heroIndex]) dots[heroIndex].classList.remove("is-active");
+
+      heroIndex = (index + heroSlides.length) % heroSlides.length;
+
+      heroSlides[heroIndex].classList.add("is-active");
+      resetZoomAnimation(heroSlides[heroIndex]);
+      if (dots[heroIndex]) dots[heroIndex].classList.add("is-active");
+
+      heroKicker.innerHTML = slideData[heroIndex].kicker;
+      heroTitle.innerHTML = slideData[heroIndex].title;
+      heroSub.innerHTML = slideData[heroIndex].sub;
+    }
+
+    function nextHeroSlide() {
+      showHeroSlide(heroIndex + 1);
+    }
+
+    function prevHeroSlide() {
+      showHeroSlide(heroIndex - 1);
+    }
+
+    function startHeroAutoplay() {
+      heroTimer = setInterval(() => {
+        nextHeroSlide();
+      }, 7000);
+    }
+
+    function restartHeroAutoplay() {
+      clearInterval(heroTimer);
+      startHeroAutoplay();
+    }
+
+    heroNext?.addEventListener("click", () => {
+      nextHeroSlide();
+      restartHeroAutoplay();
+    });
+
+    heroPrev?.addEventListener("click", () => {
+      prevHeroSlide();
+      restartHeroAutoplay();
+    });
+
+    buildHeroDots();
+    startHeroAutoplay();
+
+    /* =========================
+       WHAT WE DO SLIDER
+    ========================= */
+    const whatTrack = document.getElementById("whatTrack");
+    const whatPrev = document.getElementById("whatPrev");
+    const whatNext = document.getElementById("whatNext");
+    const whatCards = Array.from(document.querySelectorAll(".wCard"));
+
+    let whatIndex = 0;
+    let cardsPerView = 3;
+    let maxWhatIndex = 0;
+
+    function getCardsPerView() {
+      if (window.innerWidth <= 760) return 1;
+      if (window.innerWidth <= 1100) return 2;
+      return 3;
+    }
+
+    function updateWhatSlider() {
+      cardsPerView = getCardsPerView();
+      maxWhatIndex = Math.max(0, whatCards.length - cardsPerView);
+      whatIndex = Math.min(whatIndex, maxWhatIndex);
+
+      const gap = 22;
+      const firstCard = whatCards[0];
+      if (!firstCard) return;
+
+      const cardWidth = firstCard.getBoundingClientRect().width;
+      const moveX = whatIndex * (cardWidth + gap);
+      whatTrack.style.transform = `translateX(-${moveX}px)`;
+    }
+
+    whatNext?.addEventListener("click", () => {
+      if (whatIndex < maxWhatIndex) {
+        whatIndex++;
+      } else {
+        whatIndex = 0;
+      }
+      updateWhatSlider();
+    });
+
+    whatPrev?.addEventListener("click", () => {
+      if (whatIndex > 0) {
+        whatIndex--;
+      } else {
+        whatIndex = maxWhatIndex;
+      }
+      updateWhatSlider();
+    });
+
+    window.addEventListener("load", updateWhatSlider);
+  </script>
 </body>
 </html>
